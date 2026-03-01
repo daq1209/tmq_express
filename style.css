@@ -1,0 +1,215 @@
+/* --- BIẾN MÀU (Lấy từ globals.css của bạn) --- */
+:root {
+    --primary: #0056b3;
+    /* Màu xanh thương hiệu */
+    --primary-foreground: #ffffff;
+    --background: #ffffff;
+    --foreground: #333333;
+    /* Màu chữ chính */
+    --muted-foreground: #717182;
+    /* Màu chữ phụ */
+    --border-color: rgba(0, 0, 0, 0.1);
+    --input-bg: #f3f3f5;
+}
+
+/* Reset cơ bản */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--input-bg);
+    color: var(--foreground);
+}
+
+/* --- 1. NÚT MENU NỔI --- */
+.floating-menu-btn {
+    position: fixed;
+    top: 24px;
+    /* top-6 */
+    left: 24px;
+    /* left-6 */
+    z-index: 40;
+
+    /* Style giống bản React */
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    /* Màu icon */
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.floating-menu-btn:hover {
+    background-color: #fff;
+    transform: scale(1.05);
+}
+
+/* --- 2. LỚP PHỦ MỜ (OVERLAY) --- */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    /* top, right, bottom, left = 0 */
+    background-color: rgba(0, 0, 0, 0.5);
+    /* bg-black/50 */
+    z-index: 49;
+    opacity: 0;
+    visibility: hidden;
+    /* Dùng visibility để tránh chặn click khi ẩn */
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- 3. KHUNG MENU (DRAWER) --- */
+.sidebar-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    /* Full chiều cao màn hình */
+    width: 320px;
+    /* w-80 */
+    background-color: var(--background);
+    z-index: 50;
+
+    /* Hiệu ứng trượt */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 25px 0 50px -12px rgba(0, 0, 0, 0.25);
+    /* shadow-2xl */
+
+    /* Bố cục Flex để đẩy Footer xuống đáy */
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-drawer.active {
+    transform: translateX(0);
+    /* Trượt ra */
+}
+
+/* Header bên trong Menu */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    /* p-6 */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-img {
+    height: 32px;
+    width: auto;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #f3f3f5;
+}
+
+/* Danh sách Menu */
+.sidebar-nav {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 16px;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    font-size: 18px;
+    /* text-lg */
+    color: var(--foreground);
+    padding: 12px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background-color: #f9fafb;
+    /* hover:bg-gray-50 */
+}
+
+/* Footer bên trong Menu */
+.sidebar-footer {
+    padding: 24px;
+    background-color: #f9fafb;
+    /* bg-gray-50 */
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hotline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+}
+
+.hotline-row i {
+    font-size: 20px;
+}
+
+.hotline-text .label {
+    font-size: 14px;
+    color: var(--muted-foreground);
+}
+
+.hotline-text .phone {
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.btn-primary-full {
+    display: block;
+    text-align: center;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    padding: 10px;
+    border-radius: 6px;
+    /* radius-md */
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.btn-primary-full:hover {
+    opacity: 0.9;
+}
